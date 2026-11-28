@@ -296,9 +296,9 @@ $('orbit-login-form').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.targe
 $('signin').onclick=()=>{try{connect();if(authMode==='recovery')updatePassword();else signIn()}catch(e){say(friendly(e),'error')}};
 $('signup').onclick=()=>{try{connect();if(authMode!=='signup'){setAuthMode('signup');$('firstname').focus();return}createAccount()}catch(e){say(friendly(e),'error')}};
 $('backlogin').onclick=async()=>{try{if(authMode==='recovery'){recoveryMode=false;history.replaceState(null,'',location.pathname);if(sb){const {error}=await sb.auth.signOut();if(error){say(friendly(error),'error');return}}}setAuthMode('login');$('email').focus()}catch(e){say(friendly(e),'error')}};
-async function boot(){try{connect();say('Checking your session…');const {data,error}=await sb.auth.getSession();if(error)throw error;const session=data?.session;
+async function boot(){const revealAuth=()=>{try{$('app')?.classList.add('hidden');$('auth')?.classList.remove('hidden');if($('auth'))$('auth').style.display='';$('helloSplash')?.classList.add('hide');const loader=$('helloAuthLoader');if(loader)loader.style.display='none'}catch(_){}};try{connect();say('Checking your session…');const {data,error}=await Promise.race([sb.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Session check timed out. Please sign in again.')),12000))]);if(error)throw error;const session=data?.session;
 if(session&&recoveryMode){showRecovery();return}recoveryMode=false;
-if(session){say('Restoring your session…');await enterApp(session.user)}else if(linkError){say(linkError+'. Request a new link and try again.','error')}else say('Sign in or create an account with email and password.')}catch(e){console.error('Session check:',e?.message||e);say('Could not restore your session. '+friendly(e),'error')}}
+if(session){say('Restoring your session…');await enterApp(session.user)}else if(linkError){say(linkError+'. Request a new link and try again.','error')}else say('Sign in or create an account with email and password.')}catch(e){console.error('Session check:',e?.message||e);revealAuth();say('Session could not be restored. Please sign in again. '+friendly(e),'error')}}
 
 // Notifications: in-app alerts through realtime, background push through /api and sw.js
 let pushActive=false;
