@@ -687,3 +687,39 @@ const scrub=()=>{const walker=document.createTreeWalker(document.body,NodeFilter
 @media(max-width:760px){#list:has(.entry[data-user]){padding:12px!important;gap:8px!important}#list .entry[data-user]{min-height:68px!important;padding:10px 12px!important}#list .entry[data-user] .avatar{width:48px!important;height:48px!important;min-width:48px!important}}
 @media(prefers-reduced-motion:reduce){#list .entry[data-user]{transition:none!important}}
 </style>
+
+<style id="orbit-black-white-green-refresh">
+:root{--orbit-green:#25c366;--orbit-green-dark:#17864b}
+body:not(.light){background:#101112!important;color:#f5f5f5!important}
+body:not(.light) .app,body:not(.light) .pane,body:not(.light) .modal{background:#151617!important}
+body:not(.light) .head,body:not(.light) .chathead,body:not(.light) .compose{background:#1b1d1e!important;border-color:#2b2d2f!important}
+body:not(.light) .entry:hover,body:not(.light) .entry.active{background:#202324!important;border-color:#303334!important}
+body:not(.light) .messages{background-color:#101112!important;background-image:radial-gradient(#202223 1px,transparent 1px)!important;background-size:20px 20px!important}
+body:not(.light) .bubble{background:#242627!important;color:#f5f5f5!important;border-radius:18px 18px 18px 5px!important}
+body:not(.light) .bubble.mine{background:#176b43!important;color:white!important;border-radius:18px 18px 5px 18px!important}
+#compose #sendBtn{background:var(--orbit-green)!important;color:#07140c!important;border-radius:50%!important;min-width:46px!important;box-shadow:0 3px 12px #25c36622!important;transition:transform .18s ease,filter .18s ease!important}
+#compose #sendBtn:hover{filter:brightness(1.06)!important}
+#compose #sendBtn:active{transform:scale(.94)!important}
+#helloGroupForm button,#helloNewGroup,#helloGroupCreateModal .modalactions button:first-child{background:var(--orbit-green)!important;color:#06140b!important}
+#helloContactButton{background:#1d1e20!important;color:#f5f5f5!important;box-shadow:none!important;border:1px solid #303234!important;margin:18px 0 12px!important;align-self:stretch!important;width:100%!important;justify-content:space-between!important}
+#helloContactButton .hello-contactIcon{background:#25c366!important;color:#08150c!important;box-shadow:none!important}
+#settingsmodal .hello-uiverse-settings{display:flex!important;flex-direction:column!important;gap:5px!important}
+#settingsmodal .hello-uiverse-value{background:#1c1d1f!important;color:#eee!important;border:1px solid #303234!important;border-radius:15px!important;transition:background .18s,border-color .18s,transform .18s!important}
+#settingsmodal .hello-uiverse-value:hover{background:#252728!important;border-color:#3a3c3d!important}
+#settingsmodal .hello-uiverse-value:active{transform:scale(.99)!important}
+#settingsmodal .hello-uiverse-value svg{fill:#b5b8ba!important}
+#settingsmodal .hello-uiverse-value svg path[fill="none"]{stroke:#b5b8ba!important}
+#settingsmodal .settingsitem,#settingsmodal .profilehero{background:#1b1d1e!important;border-color:#303234!important}
+#settingsmodal .hello-contactButton{order:99}
+#list:has(.entry[data-user]) .entry[data-user]{background:#1b1d1e!important;border-color:#2d3031!important}
+#list:has(.entry[data-user]) .entry[data-user]:hover{background:#252728!important;border-color:#3a3d3e!important}
+#list .entry[data-user] .avatar{border-color:#343738!important;background:#292b2c!important;color:#f2f2f2!important}
+.hello-toast.success{border-color:#276b48!important;background:#14231b!important}
+.hello-toast.success .hello-toast-icon{background:#1f5139!important;color:#b2f5c9!important}
+.hello-nav-view .navicon{color:#25c366!important}
+body:not(.light) input:focus,body:not(.light) textarea:focus{border-color:#25c366!important;box-shadow:0 0 0 3px #25c3661b!important}
+@media(prefers-reduced-motion:reduce){#compose #sendBtn,#settingsmodal .hello-uiverse-value{transition:none!important}}
+</style>
+<script id="orbit-contact-reorder-and-clean-accent">
+(()=>{function arrange(){const modal=document.querySelector('#settingsmodal .modal'),contact=document.getElementById('helloContactButton');if(!modal||!contact)return;const actions=modal.querySelector('.modalactions:last-of-type');if(actions&&contact.parentElement!==modal)modal.appendChild(contact);if(actions&&contact.nextElementSibling!==actions)actions.before(contact)}arrange();new MutationObserver(arrange).observe(document.body,{childList:true,subtree:true})})();
+</script>
