@@ -645,3 +645,29 @@ const scrub=()=>{const walker=document.createTreeWalker(document.body,NodeFilter
 </script>
 
 <style id="hello-remove-chat-skeleton">.hello-skeleton-message-wrap{display:none!important;animation:none!important;visibility:hidden!important;opacity:0!important}</style>
+
+<style id="hello-groups-ui-refinement">
+/* Groups screen: scoped visual polish, preserving existing IDs, events and data flow */
+#list .hello-nav-view:has(#helloGroupList){justify-content:flex-start!important;align-items:stretch!important;text-align:left!important;padding:clamp(14px,3vw,24px)!important;gap:14px!important;background:linear-gradient(180deg,#202127 0%,#18191d 45%,#171719 100%)!important}
+#list .hello-nav-view:has(#helloGroupList)>div:first-child{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:2px 2px 14px!important;border-bottom:1px solid #303139!important}
+#list #helloNewGroup{width:auto!important;min-width:0!important;height:42px!important;min-height:42px!important;padding:0 16px!important;border-radius:13px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font-size:14px!important;font-weight:650!important;letter-spacing:.01em!important;box-shadow:none!important}
+#helloGroupList{margin-top:0!important;display:flex;flex-direction:column;gap:9px;width:100%}
+#helloGroupList>[data-group]{width:100%!important;margin:0!important;padding:14px 15px!important;min-height:66px!important;display:flex!important;align-items:center!important;gap:12px!important;text-align:left!important;border-radius:16px!important;background:linear-gradient(145deg,#24252a,#1d1e22)!important;border:1px solid #33353b!important;box-shadow:0 4px 12px #0002!important;color:#f3f4f6!important;font-size:15px!important;font-weight:600!important;transition:transform .16s ease,border-color .16s ease,background .16s ease!important}
+#helloGroupList>[data-group]:hover{transform:translateY(-1px)!important;border-color:#4b5261!important;background:#292b31!important}
+#helloGroupList>[data-group]:active{transform:scale(.99)!important}
+#helloGroupList>[data-group]>span:first-child{width:42px!important;height:42px!important;flex:none!important;display:grid!important;place-items:center!important;background:#30333a!important;border:1px solid #41434b!important;border-radius:13px!important;font-size:20px!important}
+#helloGroupList .muted,#helloGroupList>p{margin:0!important;padding:22px 16px!important;text-align:center!important;color:#a3a4ad!important;border:1px dashed #3a3b42!important;border-radius:16px!important;background:#202126!important;line-height:1.55}
+#list .hello-nav-view:has(#helloGroupMsgs){justify-content:flex-start!important;align-items:stretch!important;text-align:left!important;gap:12px!important;padding:16px!important;background:linear-gradient(180deg,#202127,#171719)!important}
+#helloGroupBack{width:auto!important;align-self:flex-start!important;min-height:40px!important;padding:0 14px!important;border-radius:12px!important;font-size:14px!important}
+#helloGroupTitle{margin:0!important;padding:8px 2px 13px!important;border-bottom:1px solid #333!important;font-size:21px!important;line-height:1.3!important}
+#helloGroupMsgs{flex:1!important;max-height:none!important;min-height:160px!important;padding:10px 4px!important;overscroll-behavior:contain!important}
+#helloGroupMsgs>div{padding:11px 13px!important;margin:7px 0!important;border:1px solid #383941!important;box-shadow:0 2px 8px #0002!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+#helloGroupForm{display:flex!important;gap:9px!important;align-items:center!important;padding:10px!important;border:1px solid #36373d!important;background:#202126!important;border-radius:17px!important;margin-top:auto!important}
+#helloGroupForm input{min-width:0!important;flex:1!important;margin:0!important;border:0!important;background:#292a30!important;border-radius:12px!important;padding:12px 13px!important}
+#helloGroupForm button{width:auto!important;min-width:68px!important;min-height:43px!important;padding:0 15px!important;border-radius:12px!important}
+#helloGroupCreateModal .modal{display:flex!important;flex-direction:column!important;gap:13px!important}
+#helloGroupCreateModal .modalactions{display:flex!important;gap:10px!important;margin-top:4px!important}
+#helloGroupCreateModal .modalactions button{flex:1!important}
+@media(max-width:760px){#list .hello-nav-view:has(#helloGroupList){padding:14px!important}#helloGroupList>[data-group]{min-height:62px!important;padding:12px!important}#list .hello-nav-view:has(#helloGroupMsgs){padding:12px!important}#helloGroupForm{gap:7px!important;padding:7px!important}}
+@media(prefers-reduced-motion:reduce){#helloGroupList>[data-group]{transition:none!important}}
+</style>
